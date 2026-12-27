@@ -4,26 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Metro Vancouver Wedding Venues · Summer 2027</title>
-<meta name="description" content="Explore 13 wedding venues in Metro Vancouver. Compare photos, rental estimates, room sizes and late-night options for summer 2027.">
+<meta name="description" content="Explore Metro Vancouver wedding venues and six alternatives to Brock House. Compare photos, rental estimates, room sizes and late-night options for summer 2027.">
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:title" content="Metro Vancouver Wedding Venues">
-<meta property="og:description" content="13 places for dinner and dancing, from heritage halls to waterfront lodges. Summer 2027.">
+<meta property="og:description" content="Explore the summer 2027 venue guide and six alternatives to Brock House, from garden ceremonies to seaside estates.">
 <meta property="og:url" content="https://nfindler.github.io/wedding-venues/">
 <meta property="og:image" content="https://nfindler.github.io/wedding-venues/images/south-bonson-1.webp">
 <meta name="theme-color" content="#f9f8f4">
 <link rel="icon" href="mark.svg">
 <link rel="preload" href="images/south-bonson-1.webp" as="image">
-<link rel="stylesheet" href="style.css">
-<script src="venues.js" defer></script><script src="app.js" defer></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script src="venues.js?v=2" defer></script><script src="app.js?v=2" defer></script>
 </head>
 <body>
 <header><div class="wrap bar">
 <a class="logo" href="./"><img src="mark.svg" alt="" width="45" height="40">Venue Notes</a>
+<nav aria-label="Venue collections">
+<a id="guideLink" href="#" aria-current="page">Venue guide</a>
+<a id="estateLink" href="#brock-house">Like Brock House</a>
+</nav>
 <div class="actions"><button id="saved" aria-pressed="false"><i data-icon="heart"></i><span>Saved</span><span id="nSaved">0</span></button>
 <button class="dark" id="share"><i data-icon="share"></i>Share</button></div>
 </div></header>
 <main>
-<section class="hero" aria-label="Featured venues">
+<section class="hero" id="guideHero" aria-label="Featured venues">
 <img id="cover" src="images/south-bonson-1.webp" alt="Reception tables beneath the timber beams at South Bonson" fetchpriority="high">
 <div class="wrap inner">
 <div class="heroCopy"><div class="kicker">Summer 2027</div>
@@ -34,9 +38,27 @@
 <button class="circle prev" id="prev" aria-label="Previous featured venue"><i data-icon="left"></i></button>
 <button class="circle" id="next" aria-label="Next featured venue"><i data-icon="right"></i></button></div>
 </div></section>
+<section class="hero estateHero" id="estateHero" aria-labelledby="estateTitle" hidden>
+<img id="estateImage" alt="Brock House framed by trees at the garden entrance">
+<div class="wrap inner">
+<div class="heroCopy">
+<div class="kicker">Metro Vancouver · Summer 2027</div>
+<h1 id="estateTitle">Venues like<br>Brock House</h1>
+<p>Explore six options with Tudor architecture, garden ceremonies or waterfront views.</p>
+</div>
+<div class="heroControls">
+<a id="reference" href="https://www.brockhouseevents.ca/events" target="_blank" rel="noopener"><i data-icon="pin"></i><span>Brock House · Entrance</span></a>
+<button class="circle prev" id="refPrev" aria-label="Previous Brock House photo"><i data-icon="left"></i></button>
+<button class="circle" id="refNext" aria-label="Next Brock House photo"><i data-icon="right"></i></button>
+</div>
+</div></section>
 <section class="wrap listings" id="explore" aria-label="Venues">
 <div class="listHeading"><h2 id="listTitle">Explore venues</h2><span id="count" aria-live="polite"></span>
 <label class="sort"><i data-icon="sort"></i><span class="sr">Sort venues</span><select id="sort"><option value="picks">Top picks</option><option value="cost">Lowest price</option><option value="size">Largest first</option></select><i data-icon="down"></i></label>
+</div>
+<div class="estateIntro" hidden>
+<p><strong>Tour Aberthau first.</strong> It has the closest look within budget for 75 guests. Saturday events run until 11 pm, with beer and wine indoors.</p>
+<a href="brock-house.pdf" target="_blank" rel="noopener">Photo comparison (PDF)</a>
 </div>
 <div class="filters" aria-label="Filter venues">
 <button id="reset" aria-pressed="true">All venues</button>

@@ -17,7 +17,11 @@ const paths={
 };
 const icon=key=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+paths[key]+'</svg>';
 document.querySelectorAll('[data-icon]').forEach(el=>el.outerHTML=icon(el.dataset.icon));
-const byId=id=>venues.find(v=>v.id===id);
+const allVenues=[...venues,...estateOptions];
+const byId=id=>allVenues.find(v=>v.id===id);
+const estates=[byId('aberthau'),...estateOptions];
+let estateView=false;
+const guideTitle=document.title;
 const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const anchor=(name,url)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(name)+'</a>';
 const valid=arr=>[...new Set(arr.filter(id=>byId(id)))];
@@ -33,22 +37,41 @@ function card(v,index){
  return '<article class="card" data-id="'+v.id+'"><div class="visual"><img '+(index<3?'':'loading="lazy" ')+'src="'+p.file+'" alt="'+esc(p.alt)+'"><div class="quantity">'+icon('photos')+v.photos.length+'</div></div>'+
  '<button class="heart circle" aria-pressed="'+saved.has(v.id)+'" aria-label="'+esc(heartLabel(v))+'" data-save="'+v.id+'">'+icon('heart')+'</button>'+
  place(v)+'<h3><button data-open="'+v.id+'">'+esc(v.title)+'</button></h3>'+
- '<div class="line"><span><b>'+v.cost+'</b> '+(v.price?'estimate':'')+'</span><span>Up to '+v.capacity+' guests</span></div>'+
+ '<div class="line"><span><b>'+esc(v.cost)+'</b> '+esc(v.priceNote??(v.price?'estimate':''))+'</span><span>Up to '+v.capacity+' guests</span></div>'+
  '<span class="time">'+icon('clock')+esc(v.hours)+'</span><p>'+esc(v.summary)+'</p></article>'
 }
-function urlFor(ids=[],v=null){
+function urlFor(ids=[],v=null,estate=false){
  const url=new URL(location.pathname,location.origin);
  const q=new URLSearchParams();
  if(ids.length)q.set('list',ids.join(','));
- if(v)q.set('venue',v.id);
- url.hash=q.toString();return url.href;
+ if(v){
+  q.set('venue',v.id);
+  if(estate&&v.id==='aberthau')q.set('section','brock-house');
+ }
+ url.hash=q.toString()||(estate?'brock-house':'');return url.href;
+}
+function sectionURL(){return urlFor([],null,estateView)}
+function setSection(isEstate){
+ estateView=isEstate;
+ $('#guideHero').hidden=estateView;
+ $('#estateHero').hidden=!estateView;
+ if(estateView&&!$('#estateImage').hasAttribute('src'))referencePhoto(0);
+ for(const id of ['guideLink','estateLink']){
+  if((id==='estateLink')===estateView)$('#'+id).setAttribute('aria-current','page');
+  else $('#'+id).removeAttribute('aria-current');
+ }
+ document.title=estateView?'Venues like Brock House · Metro Vancouver':guideTitle;
 }
 function render(){
- let vs=venues.filter(v=>(!shared.length||shared.includes(v.id))&&(!onlySaved||saved.has(v.id))&&[...filters].every(f=>filterFns[f](v)));
+ const collection=onlySaved||shared.length?allVenues:estateView?estates:venues;
+ const comparing=estateView&&!onlySaved&&!shared.length;
+ $('.estateIntro').hidden=!comparing;
+ $('.filters').hidden=comparing;
+ let vs=collection.filter(v=>(!shared.length||shared.includes(v.id))&&(!onlySaved||saved.has(v.id))&&[...filters].every(f=>filterFns[f](v)));
  if($('#sort').value==='cost')vs.sort((a,b)=>(a.price??Infinity)-(b.price??Infinity));
  if($('#sort').value==='size')vs.sort((a,b)=>b.capacity-a.capacity);
  $('#cards').innerHTML=vs.length?vs.map(card).join(''):'<div class="empty"><h3>'+(onlySaved&&!saved.size?'No saved venues yet':'No matches for these filters')+'</h3><p>'+(onlySaved&&!saved.size?'Tap a heart to save a venue on this device.':'Try widening the search to see more options.')+'</p><button class="dark" data-all>Show all venues</button></div>';
- $('#listTitle').textContent=onlySaved?'Saved venues':shared.length?'Shared shortlist':'Explore venues';
+ $('#listTitle').textContent=onlySaved?'Saved venues':shared.length?'Shared shortlist':estateView?'Alternatives':'Explore venues';
  $('#count').textContent=vs.length;
  $('#saved').setAttribute('aria-pressed',onlySaved);
  $('#nSaved').textContent=saved.size;
@@ -56,14 +79,14 @@ function render(){
  $('#reset').setAttribute('aria-pressed',!onlySaved&&!shared.length&&!filters.size);
  document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',filters.has(b.dataset.filter)));
  $('#note').hidden=!onlySaved&&!shared.length;
- $('#note').innerHTML=(onlySaved?'Saved in this browser. Share a link to send these picks.':'Someone shared these venues with you. Save your own picks using the hearts.')+' <button data-all>Show all venues</button>';
+ $('#note').innerHTML=(onlySaved?'Saved in this browser across both sections. Share a link to send these picks.':'Someone shared these venues with you. Save your own picks using the hearts.')+' <button data-all>'+(estateView?'Back to alternatives':'Show all venues')+'</button>';
 }
-function reset(){shared=[];filters.clear();onlySaved=false;history.replaceState(null,'',urlFor());render()}
+function reset(){shared=[];filters.clear();onlySaved=false;history.replaceState(null,'',sectionURL());render()}
 function seeList(){ $('#explore').scrollIntoView({block:'start'}) }
 $('#reset').onclick=reset;
 $('#sort').onchange=render;
 $('#saved').onclick=()=>{
- if(onlySaved)reset();else{onlySaved=true;shared=[];filters.clear();history.replaceState(null,'',urlFor());render()}
+ if(onlySaved)reset();else{onlySaved=true;shared=[];filters.clear();history.replaceState(null,'',sectionURL());render()}
  seeList()
 };
 document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{
@@ -98,6 +121,13 @@ function changeHero(n){
 }
 $('#next').onclick=()=>changeHero(1);$('#prev').onclick=()=>changeHero(-1);
 $('#featured').onclick=()=>show(byId(featuredIds[featured]));
+function referencePhoto(index){
+ const tent=index===1;
+ $('#estateImage').src=tent?'images/brock-house-tent.jpg':'images/brock-house.jpg';
+ $('#estateImage').alt=tent?'Brock House marquee set for dinner':'The Tudor entrance to Brock House framed by trees';
+ $('#reference span').textContent=tent?'Brock House · Marquee':'Brock House · Entrance';
+ $('#refPrev').onclick=$('#refNext').onclick=()=>referencePhoto(1-index);
+}
 function changePhoto(d){
  const ps=active.photos;pic=(pic+d+ps.length)%ps.length;
  const p=ps[pic];$('#full').src=p.file;$('#full').alt=p.alt;
@@ -123,18 +153,23 @@ function show(v){
 }
 detail.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')changePhoto(-1);if(e.key==='ArrowRight')changePhoto(1)});
 for(const dialog of [detail,box])dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.x||e.clientX>r.right||e.clientY<r.y||e.clientY>r.bottom)dialog.close()}});
-detail.addEventListener('close',()=>{if(new URLSearchParams(location.hash.slice(1)).has('venue'))history.replaceState(null,'',urlFor(shared));active=null});
+detail.addEventListener('close',()=>{
+ if(detail.open)return;
+ const params=new URLSearchParams(location.hash.slice(1));
+ if(params.get('venue')===active?.id)history.replaceState(null,'',urlFor(shared,null,estateView));
+ active=null;
+});
 function share(v){
  $('#shareTitle').textContent=v?'Share venue':'Share the guide';
  $('#status').textContent='';
  $('#shareText').textContent=v?v.title+' · Anyone with this link can view the venue.':'Anyone with this link can view the guide. Saved picks are included only when you choose to share them.';
- const options=[['All '+venues.length+' venues',[]]];
- if(saved.size)options.push(['Saved venues ('+saved.size+')',[...saved]]);
- if(shared.length)options.push(['This shared shortlist',shared]);
- const current=onlySaved&&saved.size?1:shared.length?options.length-1:0;
- $('#options').innerHTML=v||options.length===1?'':options.map(([name,ids],i)=>'<label><input name="scope" type="radio" value="'+i+'" '+(i===current?'checked':'')+'>'+name+'</label>').join('');
- $('#shareUrl').value=v?urlFor([],v):urlFor(options[current][1]);
- $('#options').onchange=e=>{$('#shareUrl').value=urlFor(options[+e.target.value][1]);$('#status').textContent=''};
+ const options=[['Venue guide ('+venues.length+')',urlFor()],['Like Brock House ('+estates.length+')',urlFor([],null,true)]];
+ if(saved.size)options.push(['Saved venues ('+saved.size+')',urlFor([...saved])]);
+ if(shared.length)options.push(['This shared shortlist',urlFor(shared)]);
+ const current=shared.length||onlySaved&&saved.size?options.length-1:estateView?1:0;
+ $('#options').innerHTML=v?'':options.map(([name],i)=>'<label><input name="scope" type="radio" value="'+i+'" '+(i===current?'checked':'')+'>'+name+'</label>').join('');
+ $('#shareUrl').value=v?urlFor([],v,estateView):options[current][1];
+ $('#options').onchange=e=>{$('#shareUrl').value=options[+e.target.value][1];$('#status').textContent=''};
  $('#native').hidden=!navigator.share;
  $('#native').onclick=async()=>{try{await navigator.share({title:v?v.title:document.title,url:$('#shareUrl').value})}catch(err){if(err.name!=='AbortError')$('#status').textContent='Use Copy link to share instead.'}};
  box.showModal()
@@ -146,9 +181,21 @@ $('#copy').onclick=async()=>{
  $('#status').textContent=ok?'Link copied. Ready to paste into a message.':'Select and copy the link above.'
 };
 function fromUrl(){
+ if(box.open)box.close();
+ if(detail.open)detail.close();
  const p=new URLSearchParams(location.hash.slice(1));
- shared=valid((p.get('list')||'').split(','));onlySaved=false;filters.clear();render();
+ const v=byId(p.get('venue'));
+ setSection(location.hash==='#brock-house'||p.get('section')==='brock-house'||estateOptions.includes(v));
+ shared=valid((p.get('list')||'').split(','));onlySaved=false;filters.clear();
+ $('#sort').value='picks';render();
  if(shared.length)requestAnimationFrame(seeList);
- if(byId(p.get('venue')))show(byId(p.get('venue')))
+ else window.scrollTo({top:0,behavior:'instant'});
+ if(v)show(v);
+}
+for(const link of document.querySelectorAll('.bar nav a')){
+ link.onclick=e=>{
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  if(link.hash===location.hash){e.preventDefault();fromUrl()}
+ };
 }
 fromUrl();window.addEventListener('hashchange',fromUrl);

@@ -257,7 +257,7 @@ const venues = [
     "cost": "$2,096.62",
     "basis": "Illustrative 10-hour Saturday",
     "setup": "A Tudor mansion with a garden close to Jericho Beach. Water view unconfirmed. Seats 90 for dinner. Check the room layout before stretching beyond 75.",
-    "food": "Choose your caterer. Warm food only. Beer and wine indoors with a permit and certified servers. No spirits or garden drinks.",
+    "food": "Choose your caterer. The kitchen is for reheating only. Serve food and drinks indoors. Beer and wine require a permit and certified servers. Spirits are prohibited.",
     "late": "Pick Saturday. The event ends at 11 pm and cleanup at midnight. Sunday ends at 10 pm. Amplified music is limited to the dining room and lounge.",
     "extra": "$1,446.50 high-season rental plus two staff at $28/hr each for ten hours and $90.12 for dancing. Verify staff count, rental hours, tax and insurance. Of the $400 deposit, $100 is non-refundable. Confirm how it is applied.",
     "links": [
@@ -272,6 +272,10 @@ const venues = [
       [
         "Floor plan",
         "https://westpointgrey.org/wp-content/uploads/2013/12/Floorplan.pdf"
+      ],
+      [
+        "Real wedding photos",
+        "https://www.wildheartscreative.com/blog/arbeuthau-mansion-wedding/"
       ]
     ],
     "email": "WPGrentals@vancouver.ca",
@@ -730,5 +734,291 @@ const venues = [
       }
     ],
     "price": 1100
+  }
+];
+
+const estateOptions = [
+  {
+    "id": "kirkland-sunbury",
+    "title": "Kirkland House + Sunbury Hall",
+    "place": "Ladner & North Delta",
+    "price": 2813.5,
+    "cost": "$2,813.50",
+    "capacity": 150,
+    "water": false,
+    "music": false,
+    "hours": "Midnight hall exit on Saturdays",
+    "summary": "Say your vows in the estate garden, then drive to Sunbury Hall for dinner and dancing. Budget for two locations.",
+    "basis": "Non-resident garden rental plus Saturday hall",
+    "extra": "Delta lists $1,213.50 for the grounds before tax. Sunbury Hall adds $1,600 including GST and cleaning. Confirm both rates for 2027. Deposits, insurance, travel and a wet-weather backup are extra.",
+    "setup": "Kirkland House has a gazebo at the end of a formal garden path. The garden holds 200 and includes tables and chairs. The house itself has room for just 50. Sunbury Hall accommodates 150 to 175 in most layouts, with a separate buffet area and space for a dance floor.",
+    "food": "The garden booking excludes the house kitchen. Sunbury has two ovens, two fridges and a bar area. Check with the hall about bringing your own caterer or prepared food, and confirm the permit and server requirements for supplying drinks.",
+    "late": "Plan an afternoon ceremony. The garden has early music restrictions. Sunbury’s Saturday rental runs from 8 am to midnight. Ask for exact times for the DJ, bar and cleanup. Sunday rentals end at 9 pm.",
+    "action": "Hold both locations for the same Saturday before paying either deposit. Ask Delta about a rain plan and Sunbury about music after 10 pm.",
+    "links": [
+      [
+        "Garden photos",
+        "https://kirklandhouse.ca/rent-kirkland-house/"
+      ],
+      [
+        "Grounds rates",
+        "https://delta.civicweb.net/document/234450/#page=47"
+      ],
+      [
+        "Sunbury",
+        "https://www.deltafirefighters.com/sunbury-hall"
+      ],
+      [
+        "Garden rules",
+        "https://pub-delta.escribemeetings.com/filestream.ashx?DocumentId=583#page=1"
+      ],
+      [
+        "Email Sunbury Hall",
+        "mailto:sunburyhall@deltafirefighters.com"
+      ]
+    ],
+    "call": "604-946-3316",
+    "email": "hbarnbookings@delta.ca",
+    "photos": [
+      {
+        "file": "images/kirkland-house.jpg",
+        "alt": "Kirkland House from the garden",
+        "credit": "Kirkland House",
+        "src": "https://kirklandhouse.ca/rent-kirkland-house/"
+      },
+      {
+        "file": "images/kirkland-garden.jpg",
+        "alt": "The gazebo and formal garden path",
+        "credit": "Kirkland House",
+        "src": "https://kirklandhouse.ca/rent-kirkland-house/"
+      },
+      {
+        "file": "images/sunbury-1.webp",
+        "alt": "Sunbury Hall · Open hall with wooden posts beneath a vaulted ceiling",
+        "credit": "Delta Firefighters",
+        "src": "https://www.deltafirefighters.com/sunbury-hall"
+      },
+      {
+        "file": "images/sunbury-2.webp",
+        "alt": "Sunbury Hall · The main room from the side",
+        "credit": "Delta Firefighters",
+        "src": "https://www.deltafirefighters.com/sunbury-hall"
+      },
+      {
+        "file": "images/sunbury-3.webp",
+        "alt": "Sunbury Hall · The kitchen with two ovens",
+        "credit": "Delta Firefighters",
+        "src": "https://www.deltafirefighters.com/sunbury-hall"
+      }
+    ]
+  },
+  {
+    "id": "caulfeild",
+    "title": "Caulfeild Cove Hall",
+    "place": "West Vancouver",
+    "price": 1700,
+    "cost": "$1,700",
+    "priceNote": "2023 rate",
+    "capacity": 130,
+    "water": true,
+    "music": false,
+    "hours": "Confirm late music",
+    "summary": "Vaulted beams, chandeliers and a fireside lounge by the cove. Civil ceremonies need a separate location.",
+    "basis": "12-hour reception rate from September 2023",
+    "extra": "The posted $1,700 covers the hall, lounge and kitchen for up to 12 hours. The venue may allow two of those hours for setup the day before. A $300 refundable deposit is separate. Request an updated quote.",
+    "setup": "Up to 130 reception guests can gather beneath crystal chandeliers. The lounge opens to a courtyard, and the nearby beach offers a spot for portraits. Check the seating plan with room for dancing.",
+    "food": "The kitchen is equipped for caterers. Confirm outside catering, host-supplied alcohol, permits and staffing. Budget separately for dishes, linens, insurance and cleanup.",
+    "late": "The published 12-hour window has no stated last song or bar cutoff. Confirm that dancing past 10 pm is permitted before touring.",
+    "action": "Civil ceremonies are prohibited in the hall and on its grounds. Plan the ceremony elsewhere or ask about a church wedding in the adjoining sanctuary.",
+    "links": [
+      [
+        "Reception details",
+        "https://www.caulfeildcovehall.ca/weddings/wedding-receptions"
+      ],
+      [
+        "Fee sheet",
+        "https://dq5pwpg1q8ru0.cloudfront.net/2023/09/25/15/35/03/8bc9f244-9da4-4f81-a77e-a3e0cac2f510/CCH%20Facilities%20Fee%20Schedule%20effective%20September%201st%202023.pdf"
+      ]
+    ],
+    "email": "stfrancis@telus.net",
+    "call": "604-922-3531",
+    "photos": [
+      {
+        "file": "images/caulfeild-hall.jpg",
+        "alt": "Timber ceiling and chandeliers in the hall",
+        "credit": "Caulfeild Cove Hall",
+        "src": "https://www.caulfeildcovehall.ca/rentals/venue-details-charges"
+      },
+      {
+        "file": "images/caulfeild-cove.jpg",
+        "alt": "Wedding portraits on the nearby shore",
+        "credit": "Caulfeild Cove Hall",
+        "src": "https://www.caulfeildcovehall.ca/weddings/wedding-receptions"
+      }
+    ]
+  },
+  {
+    "id": "hart-house",
+    "title": "Hart House",
+    "place": "Deer Lake, Burnaby",
+    "price": null,
+    "cost": "Minimum spend",
+    "capacity": 80,
+    "water": true,
+    "music": false,
+    "hours": "11:55 pm music and bar cutoff",
+    "summary": "A Tudor house, lakeside lawn and marquee echo Brock House. The restaurant supplies all meals and drinks.",
+    "basis": "Request a food and beverage quote",
+    "extra": "Hart House has a minimum spend. Ask for the space rental, food and beverage minimum, service charge and taxes for a summer date. Check separate pricing for the marquee.",
+    "setup": "The main dining room seats 80 and opens onto the patio in summer. At 75, ask how dancing would fit. If the list grows to 100, ask about the marquee or a different seated layout.",
+    "food": "Hart House provides the meal and bar. You can’t bring your own alcohol. Approved late-night food trucks and some sweets are exceptions to the outside food rule.",
+    "late": "For a 5 pm to midnight booking, the restaurant lists last drinks and music at 11:55 pm. Check noise and entertainment restrictions for your chosen space.",
+    "action": "Ask for a total for 75 guests before scheduling a visit. This suits couples willing to use the venue’s catering and bar.",
+    "links": [
+      [
+        "Venue photos",
+        "https://www.harthouserestaurant.com/Venue"
+      ],
+      [
+        "Food, bar and timing",
+        "https://www.harthouserestaurant.com/FAQ"
+      ]
+    ],
+    "call": "604-298-4278",
+    "photos": [
+      {
+        "file": "images/hart-house.jpg",
+        "alt": "The Tudor façade and terrace facing Deer Lake",
+        "credit": "Hart House Restaurant",
+        "src": "https://www.harthouserestaurant.com/"
+      },
+      {
+        "file": "images/hart-marquee.jpg",
+        "alt": "The wedding marquee lit up at dusk",
+        "credit": "Hart House Restaurant",
+        "src": "https://www.harthouserestaurant.com/Venue"
+      }
+    ]
+  },
+  {
+    "id": "cecil-green",
+    "title": "Cecil Green Park House",
+    "place": "UBC, Vancouver",
+    "price": 7500,
+    "cost": "$7,500 to $9,000",
+    "priceNote": "",
+    "capacity": 140,
+    "water": true,
+    "music": false,
+    "hours": "1 am Friday and Saturday exit",
+    "summary": "A Tudor mansion with a covered terrace and ocean views. Summer rates exceed the budget and Sage supplies all food and drinks.",
+    "basis": "High-season evening rental, May to October",
+    "extra": "Evenings cost $7,500 Sunday through Thursday and $9,000 on Friday or Saturday. Add GST, insurance, music fees and catering. Different pricing applies on holiday weekends.",
+    "setup": "Wood-panelled rooms open onto a terrace above the gardens. The house hosts up to 140 for a reception. Ask about the dinner layout and the rain plan for a lawn ceremony.",
+    "food": "Sage Catering supplies the food and bar. Outside alcohol is prohibited.",
+    "late": "Friday and Saturday guests must leave by 1 am. On Sunday, guests leave by midnight. Amplified music moves inside at 9 pm. Confirm the last song and bar cutoff.",
+    "action": "Prioritize this venue only if the rental budget can stretch and exclusive catering works for you.",
+    "links": [
+      [
+        "See the house",
+        "https://cecilgreenpark.ubc.ca/"
+      ],
+      [
+        "Summer rates",
+        "https://cecilgreenpark.ubc.ca/weddings/wedding-rates/"
+      ],
+      [
+        "Catering",
+        "https://cecilgreenpark.ubc.ca/weddings/catering/"
+      ],
+      [
+        "Reception capacity",
+        "https://cecilgreenpark.ubc.ca/weddings/"
+      ],
+      [
+        "Alcohol policy",
+        "https://cecilgreenpark.ubc.ca/venue-faq/catering-exclusivity-alcohol/"
+      ],
+      [
+        "Closing times",
+        "https://cecilgreenpark.ubc.ca/venue-faq/building-access/"
+      ],
+      [
+        "Music rules",
+        "https://cecilgreenpark.ubc.ca/venue-faq/planning-7-10-days-out/"
+      ]
+    ],
+    "email": "venue.manager@ubc.ca",
+    "call": "604-822-6289",
+    "photos": [
+      {
+        "file": "images/cecil-green.jpg",
+        "alt": "The house above its landscaped terraces",
+        "credit": "Cecil Green Park House",
+        "src": "https://cecilgreenpark.ubc.ca/"
+      },
+      {
+        "file": "images/cecil-library.jpg",
+        "alt": "Wood panelling and tall windows in the library",
+        "credit": "Cecil Green Park House",
+        "src": "https://cecilgreenpark.ubc.ca/"
+      }
+    ]
+  },
+  {
+    "id": "ubc-garden",
+    "title": "UBC Botanical Garden",
+    "place": "Reception Centre, UBC",
+    "price": 3200,
+    "cost": "$3,200",
+    "priceNote": "plus GST",
+    "capacity": 100,
+    "water": true,
+    "music": false,
+    "hours": "Guests out by 11 pm",
+    "summary": "A covered deck beside a lawn overlooking the ocean. The setting is the draw here, with a simple indoor room for dinner.",
+    "basis": "2027 evening rental, 4 pm to midnight",
+    "extra": "The Reception Centre costs $3,200 plus GST for an evening or $4,500 plus GST for the full day. The rental includes tables, chairs, AV equipment and a kitchen. Confirm insurance, deposit and music fees.",
+    "setup": "The indoor and outdoor venue accommodates up to 100, with a patio, covered deck and nearby lookout. Ask for a floor plan showing dinner and dancing indoors for 75.",
+    "food": "The garden requires pre-approved caterers. Arrange your liquor permit and give a copy to the booking team three weeks before the event. Confirm bar service arrangements.",
+    "late": "Amplified outdoor music ends by 10 pm. Guests leave by 11 pm and vendors have until midnight. Check whether the DJ can play indoors after 10 pm.",
+    "action": "Confirm the approved vendor list and the evening setup window. Even before tax, the room is $200 above the $3,000 target.",
+    "links": [
+      [
+        "See the room",
+        "https://botanicalgarden.ubc.ca/venues/reception-centre/"
+      ],
+      [
+        "2027 package",
+        "https://botanicalgarden.ubc.ca/wp-content/uploads/2026/04/2026-2027-Brochure.pdf#page=10"
+      ],
+      [
+        "Event rules",
+        "https://botanicalgarden.ubc.ca/wp-content/uploads/2026/04/2026-2027-Brochure.pdf#page=18"
+      ],
+      [
+        "2027 rates",
+        "https://botanicalgarden.ubc.ca/wp-content/uploads/2026/05/UBC-BG-Rental-Rates-2027.pdf"
+      ],
+      [
+        "Booking information",
+        "https://botanicalgarden.ubc.ca/venues-weddings/weddings/"
+      ]
+    ],
+    "email": "garden.bookings@ubc.ca",
+    "photos": [
+      {
+        "file": "images/ubc-lawn.jpg",
+        "alt": "The lawn seen from the covered deck",
+        "credit": "UBC Botanical Garden",
+        "src": "https://botanicalgarden.ubc.ca/venues/reception-centre/"
+      },
+      {
+        "file": "images/ubc-reception.jpg",
+        "alt": "Round tables set for dinner in the Reception Centre",
+        "credit": "UBC Botanical Garden",
+        "src": "https://botanicalgarden.ubc.ca/venues/reception-centre/"
+      }
+    ]
   }
 ];
