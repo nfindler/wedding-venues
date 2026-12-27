@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metro Vancouver Wedding Venues · Summer 2027</title>
+<meta name="description" content="Explore 13 wedding venues in Metro Vancouver. Compare photos, rental estimates, room sizes and late-night options for summer 2027.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Metro Vancouver Wedding Venues">
+<meta property="og:description" content="13 places for dinner and dancing, from heritage halls to waterfront lodges. Summer 2027.">
+<meta property="og:url" content="https://nfindler.github.io/wedding-venues/">
+<meta property="og:image" content="https://nfindler.github.io/wedding-venues/images/south-bonson-1.webp">
+<meta name="theme-color" content="#f9f8f4">
+<link rel="icon" href="mark.svg">
+<link rel="preload" href="images/south-bonson-1.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script src="venues.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="logo" href="./"><img src="mark.svg" alt="" width="45" height="40">Venue Notes</a>
+<div class="actions"><button id="saved" aria-pressed="false"><i data-icon="heart"></i><span>Saved</span><span id="nSaved">0</span></button>
+<button class="dark" id="share"><i data-icon="share"></i>Share</button></div>
+</div></header>
+<main>
+<section class="hero" aria-label="Featured venues">
+<img id="cover" src="images/south-bonson-1.webp" alt="Reception tables beneath the timber beams at South Bonson" fetchpriority="high">
+<div class="wrap inner">
+<div class="heroCopy"><div class="kicker">Summer 2027</div>
+<h1>Metro Vancouver<br>wedding venues</h1>
+<div class="facts"><span><i data-icon="people"></i>75 to 100 guests</span><span><i data-icon="wallet"></i>$1,000 to $3,000 CAD</span></div>
+</div>
+<div class="heroControls"><button id="featured"><i data-icon="pin"></i><span>South Bonson Community Centre</span></button>
+<button class="circle prev" id="prev" aria-label="Previous featured venue"><i data-icon="left"></i></button>
+<button class="circle" id="next" aria-label="Next featured venue"><i data-icon="right"></i></button></div>
+</div></section>
+<section class="wrap listings" id="explore" aria-label="Venues">
+<div class="listHeading"><h2 id="listTitle">Explore venues</h2><span id="count" aria-live="polite"></span>
+<label class="sort"><i data-icon="sort"></i><span class="sr">Sort venues</span><select id="sort"><option value="picks">Top picks</option><option value="cost">Lowest price</option><option value="size">Largest first</option></select><i data-icon="down"></i></label>
+</div>
+<div class="filters" aria-label="Filter venues">
+<button id="reset" aria-pressed="true">All venues</button>
+<button data-filter="inland" aria-pressed="false"><i data-icon="tree"></i>Inland</button>
+<button data-filter="water" aria-pressed="false"><i data-icon="water"></i>Water views</button>
+<button data-filter="low" aria-pressed="false"><i data-icon="tag"></i>Under $2,000</button>
+<button data-filter="late" aria-pressed="false"><i data-icon="music"></i>Midnight music</button>
+<button data-filter="large" aria-pressed="false"><i data-icon="people"></i>Fits 100</button>
+</div>
+<div id="note" hidden></div>
+<div class="grid" id="cards"></div>
+<noscript>Enable JavaScript to explore venue photos, costs and contact details.</noscript>
+</section>
+<section class="wrap info">
+<h2>Before booking</h2>
+<details><summary>Which dates looked open?</summary><p>On December 27, 2026, <a href="https://anc.ca.apm.activecommunities.com/vancouver/reservation/search/detail/129?onlineSiteId=0" target="_blank" rel="noopener">Creekside Room 4</a> showed openings until midnight on June 5 and 12 and all July and August Saturdays. <a href="https://heritagehallvancouver.ca/availability-calendar/" target="_blank" rel="noopener">Heritage Hall</a> showed Sunday, August 1 and six summer Fridays open. Check with staff before making plans. No date has been reserved.</p></details>
+<details><summary>What does the price include?</summary><p>These CAD estimates cover different hours and packages. Each venue shows its calculation. Ask for a written 2027 total with tax, staffing, cleaning, music fees and insurance. Budget separately for food and drinks. Damage deposits are separate.</p></details>
+<details><summary>Can we bring dinner and drinks?</summary><p>Check each venue’s catering rules and ask about kitchen access. For events under a <a href="https://www2.gov.bc.ca/assets/gov/employment-business-and-economic-development/business-management/liquor-regulation-licensing/guides-and-manuals/sep_policy_manual.pdf#page=30" target="_blank" rel="noopener">BC Special Event Permit</a>, the permit holder buys the liquor. Individual guests can’t bring bottles. Confirm permitted drinks and server requirements with the venue.</p></details>
+<details><summary>How late can we dance?</summary><p>The midnight music filter only includes venues that explicitly allow music until midnight on a weekend. A late rental may reserve the last hour for cleanup. Ask for separate cutoffs for the DJ, bar, patio and final exit. Capacity is a starting point. Request a layout with the bar, buffet, tables and dance floor in place.</p></details>
+</section>
+</main>
+<footer><div class="wrap"><span>Venue Notes &nbsp; / &nbsp; Metro Vancouver</span><span>Details checked December 27, 2026</span></div></footer>
+<dialog id="detail" aria-labelledby="name"></dialog>
+<dialog id="sharebox" aria-labelledby="shareTitle"><button class="circle close" aria-label="Close" data-close><i data-icon="x"></i></button>
+<h2 id="shareTitle">Share the guide</h2>
+<p id="shareText"></p>
+<div id="options"></div>
+<label for="shareUrl">Link to share</label>
+<input type="text" id="shareUrl" readonly>
+<button class="dark" id="copy"><i data-icon="copy"></i>Copy link</button>
+<button id="native" hidden><i data-icon="share"></i>Send</button>
+<p role="status" id="status"></p></dialog>
+<div class="toast" role="status"></div>
+</body></html>
