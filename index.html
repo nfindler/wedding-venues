@@ -4,23 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Metro Vancouver Wedding Venues · Summer 2027</title>
-<meta name="description" content="Explore Metro Vancouver wedding venues and six alternatives to Brock House. Compare photos, rental estimates, room sizes and late-night options for summer 2027.">
+<meta name="description" content="Compare 135 wedding options around Metro Vancouver and the Fraser Valley. Find waterfront lawns, private estates, community halls and party spaces for summer 2027.">
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:title" content="Metro Vancouver Wedding Venues">
-<meta property="og:description" content="Explore the summer 2027 venue guide and six alternatives to Brock House, from garden ceremonies to seaside estates.">
+<meta property="og:description" content="135 wedding ideas with photos, costs and rules for catering, alcohol and music. Save favourites and share your shortlist.">
 <meta property="og:url" content="https://nfindler.github.io/wedding-venues/">
 <meta property="og:image" content="https://nfindler.github.io/wedding-venues/images/south-bonson-1.webp">
 <meta name="theme-color" content="#f9f8f4">
 <link rel="icon" href="mark.svg">
 <link rel="preload" href="images/south-bonson-1.webp" as="image">
-<link rel="stylesheet" href="style.css?v=2">
-<script src="venues.js?v=2" defer></script><script src="app.js?v=2" defer></script>
+<link rel="stylesheet" href="style.css?v=4">
+<script src="venues.js?v=4" defer></script><script src="app.js?v=4" defer></script>
 </head>
 <body>
 <header><div class="wrap bar">
 <a class="logo" href="./"><img src="mark.svg" alt="" width="45" height="40">Venue Notes</a>
 <nav aria-label="Venue collections">
-<a id="guideLink" href="#" aria-current="page">Venue guide</a>
+<a id="guideLink" href="#" aria-current="page">All venues</a>
+<a href="#best">Best 12</a>
+<a href="#grace-acres">Estates</a>
+<a href="#waterfront">Waterfront</a>
+<a href="#party">Party spaces</a>
 <a id="estateLink" href="#brock-house">Like Brock House</a>
 </nav>
 <div class="actions"><button id="saved" aria-pressed="false"><i data-icon="heart"></i><span>Saved</span><span id="nSaved">0</span></button>
@@ -30,9 +34,9 @@
 <section class="hero" id="guideHero" aria-label="Featured venues">
 <img id="cover" src="images/south-bonson-1.webp" alt="Reception tables beneath the timber beams at South Bonson" fetchpriority="high">
 <div class="wrap inner">
-<div class="heroCopy"><div class="kicker">Summer 2027</div>
+<div class="heroCopy"><div class="kicker">Summer 2027 · 135 options</div>
 <h1>Metro Vancouver<br>wedding venues</h1>
-<div class="facts"><span><i data-icon="people"></i>75 to 100 guests</span><span><i data-icon="wallet"></i>$1,000 to $3,000 CAD</span></div>
+<p id="headline" hidden></p><div class="facts"><span><i data-icon="people"></i>75 to 100 guests</span><span><i data-icon="wallet"></i>Target up to $3,000</span></div>
 </div>
 <div class="heroControls"><button id="featured"><i data-icon="pin"></i><span>South Bonson Community Centre</span></button>
 <button class="circle prev" id="prev" aria-label="Previous featured venue"><i data-icon="left"></i></button>
@@ -44,7 +48,7 @@
 <div class="heroCopy">
 <div class="kicker">Metro Vancouver · Summer 2027</div>
 <h1 id="estateTitle">Venues like<br>Brock House</h1>
-<p>Explore six options with Tudor architecture, garden ceremonies or waterfront views.</p>
+<p>Compare six venues with garden ceremonies, waterfront views or Tudor architecture.</p>
 </div>
 <div class="heroControls">
 <a id="reference" href="https://www.brockhouseevents.ca/events" target="_blank" rel="noopener"><i data-icon="pin"></i><span>Brock House · Entrance</span></a>
@@ -54,32 +58,46 @@
 </div></section>
 <section class="wrap listings" id="explore" aria-label="Venues">
 <div class="listHeading"><h2 id="listTitle">Explore venues</h2><span id="count" aria-live="polite"></span>
-<label class="sort"><i data-icon="sort"></i><span class="sr">Sort venues</span><select id="sort"><option value="picks">Top picks</option><option value="cost">Lowest price</option><option value="size">Largest first</option></select><i data-icon="down"></i></label>
+<label class="sort"><i data-icon="sort"></i><span class="sr">Sort venues</span><select id="sort"><option value="picks">Top picks</option><option value="cost">Lowest price</option><option value="size">Most seats</option><option value="alpha">Name A to Z</option></select><i data-icon="down"></i></label>
 </div>
 <div class="estateIntro" hidden>
 <p><strong>Tour Aberthau first.</strong> It has the closest look within budget for 75 guests. Saturday events run until 11 pm, with beer and wine indoors.</p>
 <a href="brock-house.pdf" target="_blank" rel="noopener">Photo comparison (PDF)</a>
 </div>
-<div class="filters" aria-label="Filter venues">
-<button id="reset" aria-pressed="true">All venues</button>
-<button data-filter="inland" aria-pressed="false"><i data-icon="tree"></i>Inland</button>
-<button data-filter="water" aria-pressed="false"><i data-icon="water"></i>Water views</button>
-<button data-filter="low" aria-pressed="false"><i data-icon="tag"></i>Under $2,000</button>
-<button data-filter="late" aria-pressed="false"><i data-icon="music"></i>Midnight music</button>
-<button data-filter="large" aria-pressed="false"><i data-icon="people"></i>Fits 100</button>
-</div>
+<p id="strict" hidden><a href="#filters=cater%2Cbyo%2Cdance&amp;budget=3000&amp;guests=75">See the four closest matches across the full guide</a> for 75 seated, outside food, a host-supplied bar, music past 10 and a base rental up to $3,000.</p>
 <div id="note" hidden></div>
+<div class="controls">
+<label class="search"><span class="sr">Find a venue or feature</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="Search names or features" id="query" autocomplete="off"></label>
+<label><span class="sr">City or area</span><select id="city"><option value="">All locations</option></select><i data-icon="down"></i></label>
+<label><span class="sr">Venue type</span><select id="type"><option value="">All spaces</option><option value="hall">Halls &amp; centres</option><option value="estate">Homes &amp; lodges</option><option value="garden">Gardens &amp; farms</option><option value="studio">Party &amp; event spaces</option></select><i data-icon="down"></i></label>
+<label><span class="sr">Rental estimate</span><select id="budget"><option value="">Any price</option><option value="1000">Under $1,000</option><option value="2000">Under $2,000</option><option value="3000">Up to $3,000</option><option value="above">Over $3,000</option><option value="ask">Quote needed</option></select><i data-icon="down"></i></label>
+<label><span class="sr">Dinner size</span><select id="guests"><option value="">Any size</option><option value="75">Seats 75+</option><option value="100">Seats 100+</option></select><i data-icon="down"></i></label>
+</div>
+<div class="filters" aria-label="Filter venues">
+<button data-filter="cater" aria-pressed="false">Outside food or caterer</button>
+<button data-filter="byo" aria-pressed="false">Supply alcohol</button>
+<button data-filter="dance" aria-pressed="false"><i data-icon="music"></i>Music past 10</button>
+<button data-filter="music" aria-pressed="false">Midnight music</button>
+<button data-filter="outside" aria-pressed="false"><i data-icon="tree"></i>Outdoor space</button>
+<button data-filter="water" aria-pressed="false"><i data-icon="water"></i>By the water</button>
+<button data-filter="inland" aria-pressed="false">Inland</button>
+<button id="reset" hidden>Clear filters</button>
+</div>
+<div id="filterHelp" hidden></div>
 <div class="grid" id="cards"></div>
+<div class="more"><button class="dark" id="more" hidden></button><button id="showAll" hidden>Show all results</button></div>
 <noscript>Enable JavaScript to explore venue photos, costs and contact details.</noscript>
 </section>
 <section class="wrap info">
 <h2>Before booking</h2>
-<details><summary>Which dates looked open?</summary><p>On December 27, 2026, <a href="https://anc.ca.apm.activecommunities.com/vancouver/reservation/search/detail/129?onlineSiteId=0" target="_blank" rel="noopener">Creekside Room 4</a> showed openings until midnight on June 5 and 12 and all July and August Saturdays. <a href="https://heritagehallvancouver.ca/availability-calendar/" target="_blank" rel="noopener">Heritage Hall</a> showed Sunday, August 1 and six summer Fridays open. Check with staff before making plans. No date has been reserved.</p></details>
+<details><summary>How do the filters work?</summary><p>Combine filters to narrow the list. The seats filter uses published dining layouts. General limits appear as “max” and may include standing guests. Always check the dance floor layout. Outdoor space can mean anything from a shared patio to a private lawn. “By the water” includes ponds and water views. Prices are estimates in CAD. Quotes and unverified rates stay out of budget filters.</p></details>
+<details><summary>Which dates looked open?</summary><p>On December 27, 2026, <a href="https://www.oneninetyfive.ca/events" target="_blank" rel="noopener">The Alexander</a> showed every June, July and August 2027 Saturday available. <a href="https://anc.ca.apm.activecommunities.com/vancouver/reservation/search/detail/129?onlineSiteId=0" target="_blank" rel="noopener">Creekside Room 4</a> showed openings until midnight on June 5 and 12 and all July and August Saturdays. <a href="https://heritagehallvancouver.ca/availability-calendar/" target="_blank" rel="noopener">Heritage Hall</a> showed Sunday, August 1 and six summer Fridays open. <a href="https://www.steelheadcommunity.com/hall-calendar" target="_blank" rel="noopener">Steelhead Hall</a> showed events every summer weekend. Check with staff before making plans. No date has been reserved.</p></details>
 <details><summary>What does the price include?</summary><p>These CAD estimates cover different hours and packages. Each venue shows its calculation. Ask for a written 2027 total with tax, staffing, cleaning, music fees and insurance. Budget separately for food and drinks. Damage deposits are separate.</p></details>
 <details><summary>Can we bring dinner and drinks?</summary><p>Check each venue’s catering rules and ask about kitchen access. For events under a <a href="https://www2.gov.bc.ca/assets/gov/employment-business-and-economic-development/business-management/liquor-regulation-licensing/guides-and-manuals/sep_policy_manual.pdf#page=30" target="_blank" rel="noopener">BC Special Event Permit</a>, the permit holder buys the liquor. Individual guests can’t bring bottles. Confirm permitted drinks and server requirements with the venue.</p></details>
 <details><summary>How late can we dance?</summary><p>The midnight music filter only includes venues that explicitly allow music until midnight on a weekend. A late rental may reserve the last hour for cleanup. Ask for separate cutoffs for the DJ, bar, patio and final exit. Capacity is a starting point. Request a layout with the bar, buffet, tables and dance floor in place.</p></details>
 </section>
 </main>
+<button id="top" aria-label="Back to filters" class="circle" hidden><i data-icon="down"></i></button>
 <footer><div class="wrap"><span>Venue Notes &nbsp; / &nbsp; Metro Vancouver</span><span>Details checked December 27, 2026</span></div></footer>
 <dialog id="detail" aria-labelledby="name"></dialog>
 <dialog id="sharebox" aria-labelledby="shareTitle"><button class="circle close" aria-label="Close" data-close><i data-icon="x"></i></button>
